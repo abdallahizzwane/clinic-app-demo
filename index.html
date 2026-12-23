@@ -128,7 +128,7 @@ function docName(d){return d==='safaa'?'الطبيبة':'الطبيب'}
 function render(){applyTheme();if(!session)return renderLogin();let body='';
  if(view==='home')body=vHome();else if(view==='appts')body=vAppts();else if(view==='patients')body=vPatients();
  else if(view==='detail')body=vDetail();else if(view==='accounts')body=vAccounts();else if(view==='priv')body=vPriv();else if(view==='more')body=vMore();
- $('#app').innerHTML=`<header><h1>🦷 عيادتي</h1><p>مرضى ومواعيد وحسابات عيادة الأسنان</p><p class="designer">تصميم المهندس عبدالله حسام الحزواني</p><span class="syncPill">👁️ نسخة معاينة — بيانات تجريبية</span> <button class="previewCta" onclick="showLocked()">اطلب تطبيقك الخاص</button><div class="previewNote">تصفّح الشاشات بحرية. الإضافة والتعديل والحذف مقفولة في نسخة المعاينة.<div style="margin-top:5px">👁️ عدد اللي فتحوا المعاينة: <b id="visitCount">${window.visitCountValue??'…'}</b> زائر</div></div></header>
+ $('#app').innerHTML=`<header><h1>🦷 عيادتي</h1><p>مرضى ومواعيد وحسابات عيادة الأسنان</p><p class="designer">تصميم المهندس عبدالله حسام الحزواني</p><span class="syncPill">👁️ نسخة معاينة — بيانات تجريبية</span> <button class="previewCta" onclick="showLocked()">اطلب تطبيقك الخاص</button><div class="previewNote">تصفّح الشاشات بحرية. الإضافة والتعديل والحذف مقفولة في نسخة المعاينة.</div></header>
  <main>${body}</main>
  <nav>${[['home','🏠','الرئيسية'],['appts','📅','المواعيد'],['patients','👥','المرضى'],['accounts','💰','الحسابات'],['priv','🔐','حسابات خاصة'],['more','💬','اطلب تطبيقك']].map(n=>`<button class="${view===n[0]||(view==='detail'&&n[0]==='patients')?'on':''}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}</button>`).join('')}</nav>`;
 }
@@ -347,14 +347,27 @@ window.visitCountValue=null;
 async function updateVisitCounter(){
  const base='https://abacus.jasoncameron.dev';
  const path='/abdallahizzwane-clinic-demo/unique-visitors-v1';
- let counted=false;try{counted=localStorage.getItem('clinic_demo_counted_v1')==='1'}catch(e){}
+ const statsMode=new URLSearchParams(location.search).get('stats')==='hazwani-7392';let counted=statsMode;try{counted=counted||localStorage.getItem('clinic_demo_counted_v1')==='1'}catch(e){}
  try{
   const res=await fetch(base+(counted?'/get':'/hit')+path,{cache:'no-store'});
   if(!res.ok)throw new Error('counter');
   const data=await res.json();window.visitCountValue=Number(data.value||0).toLocaleString('en-US');
-  if(!counted){try{localStorage.setItem('clinic_demo_counted_v1','1')}catch(e){}}
+  if(!counted&&!statsMode){try{localStorage.setItem('clinic_demo_counted_v1','1')}catch(e){}}
  }catch(e){window.visitCountValue='—'}
- const el=document.getElementById('visitCount');if(el)el.textContent=window.visitCountValue;
+ const el=document.getElementById('visitCount');if(el)el.textContent=window.visitCountValue;if(statsMode)showPrivateStats();
+}
+
+function showPrivateStats(){
+ let box=document.getElementById('privateStats');
+ if(!box){box=document.createElement('div');box.id='privateStats';
+ box.style.cssText='position:fixed;inset:0;z-index:80;background:rgba(7,35,60,.55);display:flex;align-items:center;justify-content:center;padding:18px';
+ box.innerHTML=`<div style="background:#fff;border-radius:22px;padding:24px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)">
+ <div style="font-size:42px">📊</div><h2 style="margin:8px 0 4px">عدد زوار المعاينة</h2>
+ <div id="visitCount" style="font-size:46px;font-weight:900;color:#0b6fd6;line-height:1.2">…</div>
+ <p style="color:#678;line-height:1.8;margin:6px 0 16px">هذا الرقم خاص فيك وما بيبين للزوار.<br>بيحسب كل جهاز مرة وحدة تقريباً.</p>
+ <button class="btn" onclick="document.getElementById('privateStats').remove()">إغلاق</button></div>`;
+ document.body.appendChild(box)}
+ const el=document.getElementById('visitCount');if(el&&window.visitCountValue!=null)el.textContent=window.visitCountValue;
 }
 updateVisitCounter();
 const q=new URLSearchParams(location.search);view=q.get('view')||'home';detailId=q.get('id')||'demo1';render();hideSplash();
