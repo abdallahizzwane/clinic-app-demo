@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>عيادتي | نسخة معاينة لبرنامج إدارة عيادة الأسنان</title>
+<meta name="description" content="نسخة معاينة تجريبية لبرنامج إدارة عيادة الأسنان: المرضى والمواعيد والزيارات والدفعات والحسابات.">
+<meta property="og:title" content="عيادتي | برنامج إدارة عيادة الأسنان">
+<meta property="og:description" content="جرّب تصفح نسخة المعاينة ببيانات تجريبية، واطلب تطبيقك الخاص باسم عيادتك.">
+<meta property="og:type" content="website">
+
+<style>@font-face{font-family:Cairo;src:url(fonts/Cairo-600.ttf);font-weight:600;font-display:swap}@font-face{font-family:Cairo;src:url(fonts/Cairo-800.ttf);font-weight:800;font-display:swap}@font-face{font-family:Cairo;src:url(fonts/Cairo-900.ttf);font-weight:900;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#17324a;transition:background .5s}
+:root{--c1:#0b6fd6;--c2:#35b6ff;--c3:#e8f5ff;--bg:linear-gradient(160deg,#eaf6ff,#fff 55%,#d9efff);--accent:#0b6fd6;--soft:#e8f5ff;--shadow:rgba(11,111,214,.25)}
+body.pink{--c1:#d63384;--c2:#ff8fbf;--c3:#ffeef6;--bg:linear-gradient(160deg,#fff0f7,#fff 55%,#ffe0ee);--accent:#d63384;--soft:#ffeef6;--shadow:rgba(214,51,132,.25)}
+header{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:22px 18px 26px;border-radius:0 0 28px 28px;box-shadow:0 10px 30px var(--shadow);position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:24px}header p{margin:6px 0 0;opacity:.92;font-size:13px}
+main{padding:16px 14px 96px;max-width:760px;margin:auto;animation:fade .35s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:rgba(255,255,255,.94);border:1px solid #fff;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 8px 24px rgba(30,80,120,.10)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{text-align:center}.stat b{font-size:20px;color:var(--accent);display:block}.stat span{font-size:12px;color:#668}
+button{border:0;border-radius:14px;padding:12px 16px;font-size:15px;font-family:inherit;cursor:pointer;transition:transform .12s,filter .12s}button:active{transform:scale(.97)}
+.btn{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:700;box-shadow:0 6px 16px var(--shadow);width:100%}
+.btn2{background:var(--soft);color:var(--accent);font-weight:700}.danger{background:#ffecec;color:#c0392b}.ghost{background:#fff;border:1px solid #dde8f2;color:#345}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d7e6f2;border-radius:13px;font-size:15px;font-family:inherit;margin:5px 0 12px;background:#fff}input:focus,select:focus,textarea:focus{outline:2px solid var(--c2);border-color:transparent}
+label{font-size:13px;font-weight:700;color:#456}.row{display:flex;gap:10px}.row>*{flex:1}
+.passWrap{position:relative}.passWrap input{padding-left:54px}.eyeBtn{position:absolute;left:7px;top:11px;width:42px;height:38px;padding:0;background:var(--soft);color:var(--accent);font-size:19px;line-height:1;border-radius:11px}
+.passHint{min-height:20px;margin:-5px 2px 10px;font-size:12px;font-weight:700}.passHint.ok{color:#1e9e62}.passHint.bad{color:#d63031}
+nav{position:fixed;bottom:0;right:0;left:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:6}
+nav button{background:none;font-size:11px;color:#789;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px}nav button i{font-size:20px;font-style:normal}nav button.on{color:var(--accent);font-weight:800}
+.patient{display:flex;justify-content:space-between;align-items:center;cursor:pointer}.patient h3{margin:0 0 4px;font-size:17px}.muted{color:#789;font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--accent);font-size:12px;font-weight:700}
+.badge.pinkb{background:#ffeef6;color:#d63384}.money{font-weight:800;color:var(--accent)}.remain{color:#e67e22;font-weight:800}.paid{color:#1e9e62;font-weight:800}
+.empty{text-align:center;padding:36px 16px;color:#789}.empty .big{font-size:52px}
+.modal{position:fixed;inset:0;background:rgba(10,40,70,.5);display:none;align-items:flex-end;z-index:20}.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px 30px;animation:up .3s}@keyframes up{from{transform:translateY(40px);opacity:0}}
+h2{margin:4px 0 14px;font-size:20px}h3.sec{color:var(--accent);margin:20px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid #edf3f8;text-align:right}
+.toast{position:fixed;bottom:92px;right:16px;left:16px;background:#17324a;color:#fff;padding:14px;border-radius:16px;text-align:center;z-index:30;display:none;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.6}
+.loginWrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:22px;background:var(--bg)}
+.logo{width:96px;height:96px;margin:0 auto 14px;border-radius:30px;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 16px 36px var(--shadow)}
+.center{text-align:center}.sig{text-align:center;color:#789;font-size:12px;margin-top:18px;line-height:1.7}
+.green{color:#1e9e62!important}.red{color:#d63031!important}.bigResult{font-size:26px;font-weight:900;text-align:center}
+.searchRow{display:flex;gap:8px}.searchRow input{margin-bottom:0}
+.chips{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.chips button{padding:8px 14px;background:#fff;border:1px solid #dde8f2}.chips button.on{background:var(--accent);color:#fff}
+.designer{margin:4px 0 0;font-size:11px;opacity:.85}
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#0b6fd6,#35b6ff 55%,#e8f5ff);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;transition:opacity .5s;cursor:pointer}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .slogo{width:110px;height:110px;border-radius:34px;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-size:60px;box-shadow:0 18px 40px rgba(0,60,120,.35);animation:fade .6s}
+#splash h1{margin:20px 0 6px;font-size:27px;text-shadow:0 2px 10px rgba(0,60,120,.35)}
+#splash .salawat{margin:16px 0 4px;font-size:21px;font-weight:800;line-height:1.9;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:16px 20px;max-width:520px}
+#splash .ssub{opacity:.92;font-size:13px;margin:8px 0 0}
+#splash .ssig{position:absolute;bottom:34px;right:0;left:0;font-size:12px;opacity:.9}
+#splash .skip{margin-top:22px;font-size:12px;opacity:.8}
+.syncPill{display:inline-block;margin-top:10px;background:rgba(255,255,255,.28);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px}
+#splash{display:none!important}
+body{font-size:16px}header{padding:24px 20px 28px}header h1{font-size:31px;font-weight:900}header p{font-size:15px;font-weight:600}.designer{font-size:12px}
+.card{border-radius:22px;padding:18px}.patient h3{font-size:19px;font-weight:800}.muted{font-size:14px;line-height:1.65}.stat b{font-size:23px;font-weight:900}
+button{font-weight:800}nav button{font-size:12px;font-weight:700}nav button i{font-size:22px}h3.sec{font-size:19px;font-weight:900}table{font-size:15px}
+
+.previewCta{background:#ffb703;color:#17324a;font-weight:900;padding:7px 16px;border-radius:999px;margin-top:10px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.previewNote{margin-top:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.6}
+.lockIcon{font-size:54px;text-align:center}.lockTitle{text-align:center}.lockText{text-align:center;line-height:1.9;color:#456;font-size:16px}
+.contactBtn{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:14px 16px;margin-top:12px;font-weight:900;font-size:16px}
+.whatsappBtn{background:#25D366;color:#fff}.facebookBtn{background:#1877F2;color:#fff}
+input[readonly]{background:#f4f8fc;color:#456}
+</style></head><body>
+<div id="splash" onclick="hideSplash()"><div class="slogo">🦷</div><h1>عيادتي</h1>
+<div class="salawat">اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ</div>
+<p class="ssub">بسم الله نبدأ يومنا ببركة وعملٍ متقن</p><div class="skip">اضغط للمتابعة</div>
+<div class="ssig">تصميم المهندس عبدالله بن حسام الحزواني رضي الله عنه</div></div>
+<div id="app"></div><div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<input type="file" id="importFile" accept="application/json,.json" style="display:none">
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const CUR={SYP:'ليرة سورية',USD:'دولار أميركي'};const CURS={SYP:'ل.س',USD:'$'};
+let DB={user:null,patients:[],priv:{},settings:{sound:false,doctor:'nizar'}};
+let session=true;let view='home',detailId=null,filterDoc='all',searchQ='',privMonth=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})(),privCur='SYP',jinglePlayed=false;
+
+const demoDate=(offset)=>{const d=new Date();d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const monthDate=(day)=>{const d=new Date();const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();const dd=Math.min(day,last,d.getDate());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0')};
+const currentMonth=demoDate(0).slice(0,7);
+DB={user:{email:'demo@clinic.example'},settings:{sound:false,doctor:'nizar'},priv:{[currentMonth+'_SYP']:{capital:5000000,basic:450000,bills:300000,lab:650000,charity:150000}},patients:[
+{id:'demo1',name:'مريض تجريبي 1',phone:'0900 000 001',doctor:'nizar',condition:'زراعة ضرس سفلي',apptDate:demoDate(0),apptTime:'14:00',duration:30,currency:'SYP',total:3500000,visits:[{id:'v1',date:demoDate(-7),progress:'تم تجهيز مكان الزرعة ووضع الغرسة بنجاح',notes:'مراجعة بعد أسبوع للتأكد من الالتئام'}],payments:[{id:'p1',date:monthDate(2),amount:1000000,note:'دفعة أولى'},{id:'p2',date:monthDate(16),amount:1000000,note:'دفعة ثانية'}]},
+{id:'demo2',name:'مريضة تجريبية 2',phone:'0900 000 002',doctor:'safaa',condition:'تقويم أسنان — مراجعة دورية',apptDate:demoDate(0),apptTime:'16:30',duration:30,currency:'SYP',total:6000000,visits:[{id:'v2',date:demoDate(-14),progress:'تبديل السلك وشد التقويم',notes:'الالتزام بالمطاطات حسب التعليمات'}],payments:[{id:'p3',date:monthDate(9),amount:1500000,note:'دفعة شهرية'}]},
+{id:'demo3',name:'مريض تجريبي 3',phone:'0900 000 003',doctor:'nizar',condition:'حشوة تجميلية للسن الأمامي',apptDate:demoDate(1),apptTime:'10:00',duration:30,currency:'USD',total:180,visits:[],payments:[{id:'p4',date:monthDate(20),amount:80,note:'دفعة أولى'}]},
+{id:'demo4',name:'مريضة تجريبية 4',phone:'0900 000 004',doctor:'safaa',condition:'تنظيف وتلميع الأسنان',apptDate:demoDate(3),apptTime:'12:00',duration:30,currency:'SYP',total:450000,visits:[],payments:[{id:'p5',date:monthDate(21),amount:450000,note:'مسدد كاملاً'}]},
+{id:'demo5',name:'مريض تجريبي 5',phone:'0900 000 005',doctor:'nizar',condition:'علاج عصب ضرس علوي',apptDate:demoDate(5),apptTime:'18:00',duration:30,currency:'SYP',total:1200000,visits:[{id:'v5',date:demoDate(-5),progress:'الجلسة الأولى لعلاج العصب',notes:'حشوة مؤقتة حتى الجلسة التالية'}],payments:[{id:'p6',date:monthDate(18),amount:500000,note:'دفعة أولى'}]}
+]};
+session=true;
+
+function saveLocal(){}
+function save(){saveLocal();if(typeof scheduleSync==='function')scheduleSync()}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)+'_'+s.length}
+function fmt(n,c){return Number(n||0).toLocaleString('en-US')+' '+CURS[c]}
+function paid(p){return (p.payments||[]).reduce((a,x)=>a+Number(x.amount||0),0)}
+function remain(p){return Number(p.total||0)-paid(p)}
+function toast(m,ms=3800){const t=$('#toast');t.innerHTML=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms)}
+/* sounds */
+let AC;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,d,type='sine',g=.12){if(!DB.settings.sound)return;try{const a=ac(),o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,a.currentTime+t0);v.gain.linearRampToValueAtTime(g,a.currentTime+t0+.03);v.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+d);o.connect(v).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}catch(e){}}
+const openingVoice={play(){},currentTime:0};const paymentVoice={play(){},currentTime:0};
+function playVoice(a){if(!DB.settings.sound)return;try{a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+function jingle(){if(jinglePlayed||!DB.settings.sound)return;jinglePlayed=true;playVoice(openingVoice)}
+function clickS(){tone(880,0,.07,'triangle',.05)}
+function applause(){playVoice(paymentVoice)}
+document.addEventListener('click',e=>{if(e.target.closest('button'))clickS()});
+function applyTheme(){document.body.classList.remove('pink')}
+function docName(d){return d==='safaa'?'الطبيبة':'الطبيب'}
+</script>
+<script>const CLOUD_ON=false;let authMode='login';function syncLabel(){return 'نسخة معاينة'}function scheduleSync(){}function initCloud(){}function cloudLogoutCleanup(){}function cloudLogin(){showLocked()}function cloudResetPassword(){showLocked()}function syncNow(){showLocked()}</script>
+<script>
+function render(){applyTheme();if(!session)return renderLogin();let body='';
+ if(view==='home')body=vHome();else if(view==='appts')body=vAppts();else if(view==='patients')body=vPatients();
+ else if(view==='detail')body=vDetail();else if(view==='accounts')body=vAccounts();else if(view==='priv')body=vPriv();else if(view==='more')body=vMore();
+ $('#app').innerHTML=`<header><h1>🦷 عيادتي</h1><p>مرضى ومواعيد وحسابات عيادة الأسنان</p><p class="designer">تصميم المهندس عبدالله بن حسام الحزواني رضي الله عنه</p><span class="syncPill">👁️ نسخة معاينة — بيانات تجريبية</span> <button class="previewCta" onclick="showLocked()">اطلب تطبيقك الخاص</button><div class="previewNote">تصفّح الشاشات بحرية. الإضافة والتعديل والحذف مقفولة في نسخة المعاينة.</div></header>
+ <main>${body}</main>
+ <nav>${[['home','🏠','الرئيسية'],['appts','📅','المواعيد'],['patients','👥','المرضى'],['accounts','💰','الحسابات'],['priv','🔐','حسابات خاصة'],['more','💬','اطلب تطبيقك']].map(n=>`<button class="${view===n[0]||(view==='detail'&&n[0]==='patients')?'on':''}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}</button>`).join('')}</nav>`;
+}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function setDoc(d){DB.settings.doctor=d;save();render()}
+let authDraft={email:'',pass:''};
+function setAuthMode(mode){const e=$('#email'),p=$('#pass');if(e)authDraft.email=e.value;if(p)authDraft.pass=p.value;authMode=mode;render()}
+function togglePass(id,btn){const input=document.getElementById(id);if(!input)return;const show=input.type==='password';input.type=show?'text':'password';btn.textContent=show?'🙈':'👁️';btn.title=show?'إخفاء كلمة المرور':'إظهار كلمة المرور';btn.setAttribute('aria-label',btn.title);input.focus()}
+function checkPassMatch(){const p=$('#pass'),c=$('#passConfirm'),h=$('#passHint');if(!p||!c||!h)return true;
+ if(!c.value){h.textContent='';h.className='passHint';return false}
+ const ok=p.value===c.value;h.textContent=ok?'✅ كلمتا المرور متطابقتان':'❌ كلمتا المرور غير متطابقتين';h.className='passHint '+(ok?'ok':'bad');return ok}
+function renderLogin(){applyTheme();const cloud=CLOUD_ON;const registering=cloud?authMode==='register':!DB.user;$('#app').innerHTML=`<div class="loginWrap"><div class="logo">🦷</div>
+ <h1 class="center" style="margin:0">عيادتي</h1><p class="center muted">عيادة طب الأسنان — مواعيد وحسابات مرضاك بأمان</p>
+ <div class="card"><h2>${cloud?(authMode==='register'?'إنشاء حساب جديد':'تسجيل الدخول'):(DB.user?'تسجيل الدخول':'إنشاء حساب العيادة')}</h2>
+ ${cloud?`<div class="chips"><button class="${authMode==='login'?'on':''}" onclick="setAuthMode('login')">لديّ حساب — دخول</button><button class="${authMode==='register'?'on':''}" onclick="setAuthMode('register')">طبيب جديد — إنشاء حساب</button></div>`:''}
+ <label>البريد الإلكتروني</label><input id="email" type="email" dir="ltr" autocomplete="email" placeholder="name@email.com" value="${esc(authDraft.email||(!cloud&&DB.user?DB.user.email:''))}">
+ <label>كلمة المرور</label><div class="passWrap"><input id="pass" type="password" dir="ltr" autocomplete="${registering?'new-password':'current-password'}" placeholder="••••••••" value="${esc(authDraft.pass)}" oninput="checkPassMatch()"><button type="button" class="eyeBtn" onclick="togglePass('pass',this)" title="إظهار كلمة المرور" aria-label="إظهار كلمة المرور">👁️</button></div>
+ ${registering?`<label>تأكيد كلمة المرور</label><div class="passWrap"><input id="passConfirm" type="password" dir="ltr" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" oninput="checkPassMatch()"><button type="button" class="eyeBtn" onclick="togglePass('passConfirm',this)" title="إظهار تأكيد كلمة المرور" aria-label="إظهار تأكيد كلمة المرور">👁️</button></div><div id="passHint" class="passHint" aria-live="polite"></div>`:''}
+ <button class="btn" onclick="doLogin()">${cloud?(authMode==='register'?'إنشاء الحساب والدخول':'تسجيل الدخول'):DB.user?'دخول':'إنشاء الحساب والدخول'}</button>
+ ${cloud?'<button class="ghost" style="width:100%;margin-top:10px" onclick="cloudResetPassword()">نسيت كلمة المرور؟</button>':''}
+ <div class="row" style="margin-top:12px"><button class="ghost" onclick="cloudMsg('Google')">🔵 الدخول بحساب Google</button><button class="ghost" onclick="cloudMsg('Facebook')">📘 الدخول بحساب Facebook</button></div>
+ <p class="muted center" style="line-height:1.7">${cloud?'☁️ حسابك سحابي: سجّل ببريدك من أي هاتف لتجد مرضاك ومواعيدك وحساباتك كما هي، وبياناتك معزولة تماماً عن أي طبيب آخر.':'بياناتك محفوظة على هذا الجهاز حالياً. لنقلها إلى هاتف آخر استخدم «النسخة الاحتياطية» من داخل التطبيق (تصدير ثم استيراد).'}</p></div>
+ <div class="sig">تصميم المهندس عبدالله بن حسام الحزواني رضي الله عنه</div></div>`}
+function cloudMsg(p){showLocked()}
+function doLogin(){if(CLOUD_ON)return cloudLogin(authMode);jingle();const e=$('#email').value.trim().toLowerCase(),p=$('#pass').value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return toast('أدخل بريداً إلكترونياً صحيحاً');
+ if(p.length<4)return toast('كلمة المرور قصيرة — 4 أحرف على الأقل');
+ if(!DB.user){const c=$('#passConfirm');if(!c||p!==c.value){checkPassMatch();if(c)c.focus();return toast('❌ كلمتا المرور غير متطابقتين — تأكد من كتابتهما بنفس الشكل')}
+ DB.user={email:e,pass:hash(p)};save();toast('تم إنشاء حساب العيادة، أهلاً بك 🌸')}
+ else if(DB.user.email!==e||DB.user.pass!==hash(p))return toast('البريد أو كلمة المرور غير صحيحة');
+ authDraft={email:e,pass:''};session=true;sessionStorage.setItem('clinic_session','1');view='home';render()}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const WEEKDAYS_AR=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS_AR=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+function parseDateOnly(s){const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;const d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),12);return isNaN(d)?null:d}
+function fmtDateAr(s){const d=parseDateOnly(s);return d?WEEKDAYS_AR[d.getDay()]+' '+d.getDate()+' '+MONTHS_AR[d.getMonth()]:(s||'—')}
+function fmtTime12(t){const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);if(!m)return t||'—';let h=Number(m[1]);const min=m[2];
+ const period=h<5?'ليلاً':h<12?'صباحاً':h<16?'ظهراً':h<18?'عصراً':'مساءً';h=h%12||12;
+ return h+(min==='00'?'':':'+min)+' '+period}
+function fmtAppt(p){if(!p||!p.apptDate)return 'بدون موعد';return fmtDateAr(p.apptDate)+(p.apptTime?'، الساعة '+fmtTime12(p.apptTime):'')}
+function fmtMonthAr(s){const m=String(s||'').match(/^(\d{4})-(\d{2})$/);return m?MONTHS_AR[Number(m[2])-1]+' '+m[1]:(s||'—')}
+function sortedAppts(){return [...DB.patients].filter(p=>p.apptDate).sort((a,b)=>(a.apptDate+a.apptTime).localeCompare(b.apptDate+b.apptTime))}
+function patientCard(p){return `<div class="card patient" onclick="openPatient('${p.id}')"><div><h3>${esc(p.name)}</h3>
+ <div class="muted">📱 ${esc(p.phone||'—')} · ${esc(p.condition||'')}</div>
+ <div class="muted">📅 ${esc(fmtAppt(p))}</div>
+ <div>المجموع <span class="money">${fmt(p.total,p.currency)}</span> · المدفوع <span class="paid">${fmt(paid(p),p.currency)}</span> · الباقي <span class="remain">${fmt(remain(p),p.currency)}</span></div></div>
+ <span class="badge ${p.doctor==='safaa'?'pinkb':''}">${docName(p.doctor)}</span></div>`}
+function vHome(){const t=todayStr(),today=sortedAppts().filter(p=>p.apptDate===t),up=sortedAppts().filter(p=>p.apptDate>t).slice(0,5);
+ return `<div class="grid"><div class="card stat"><b>${DB.patients.length}</b><span>مريض</span></div><div class="card stat"><b>${today.length}</b><span>موعد اليوم</span></div></div>
+ <button class="btn" onclick="patientForm()">➕ إضافة مريض وموعد جديد</button>
+ <h3 class="sec">📅 مواعيد اليوم</h3>${today.length?today.map(patientCard).join(''):'<div class="card empty"><div class="big">🌿</div>لا مواعيد اليوم بعد.<br>اضغط «إضافة مريض» لبدء التنظيم.</div>'}
+ <h3 class="sec">⏭️ المواعيد القادمة</h3>${up.length?up.map(patientCard).join(''):'<div class="card muted center">لا مواعيد قادمة مسجلة.</div>'}`}
+function vAppts(){const list=sortedAppts().filter(p=>p.apptDate>=todayStr());if(!list.length)return `<button class="btn" onclick="patientForm()">➕ إضافة مريض وموعد جديد</button><div class="card empty"><div class="big">📅</div>لا مواعيد قادمة.<br>أضف مريضاً وحدّد موعده ليظهر هنا مرتباً بالأيام.</div>`;
+ let h='<button class="btn" onclick="patientForm()">➕ إضافة مريض وموعد جديد</button>',last='';
+ list.forEach(p=>{if(p.apptDate!==last){last=p.apptDate;h+=`<h3 class="sec">${p.apptDate===todayStr()?'اليوم — ':''}${esc(fmtDateAr(p.apptDate))}</h3>`}h+=patientCard(p)});return h}
+function vPatients(){let list=DB.patients.filter(p=>(filterDoc==='all'||p.doctor===filterDoc)&&(!searchQ||p.name.includes(searchQ)||(p.phone||'').includes(searchQ)));
+ return `<div class="searchRow"><input placeholder="🔍 ابحث باسم المريض أو رقم الهاتف…" value="${esc(searchQ)}" oninput="searchQ=this.value;render();const i=document.querySelector('.searchRow input');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>
+ <div class="chips">${[['all','الكل'],['nizar','الطبيب'],['safaa','الطبيبة']].map(c=>`<button class="${filterDoc===c[0]?'on':''}" onclick="filterDoc='${c[0]}';render()">${c[1]}</button>`).join('')}</div>
+ <button class="btn" onclick="patientForm()">➕ إضافة مريض جديد</button>
+ ${list.length?list.map(patientCard).join(''):'<div class="card empty"><div class="big">👥</div>لا مرضى مطابقين بعد.<br>أضف أول مريض لتبدأ.</div>'}`}
+function openPatient(id){detailId=id;view='detail';render()}
+</script>
+<script>
+function openSheet(html){$('#sheet').innerHTML=html;$('#modal').classList.add('open')}
+function closeSheet(){$('#modal').classList.remove('open')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeSheet()});
+function patientForm(id){const p=id?DB.patients.find(x=>x.id===id):{doctor:DB.settings.doctor,currency:'SYP',duration:30,apptDate:todayStr(),apptTime:'10:00'};
+ openSheet(`<h2>${id?'تعديل بيانات المريض':'➕ مريض جديد'}</h2>
+ <label>اسم المريض *</label><input id="f_name" value="${esc(p.name||'')}" placeholder="الاسم الكامل">
+ <label>رقم الهاتف</label><input id="f_phone" dir="ltr" inputmode="tel" value="${esc(p.phone||'')}" placeholder="09xxxxxxxx">
+ <div class="row"><div><label>الطبيب المعالج</label><select id="f_doc"><option value="nizar" ${p.doctor==='nizar'?'selected':''}>الطبيب</option><option value="safaa" ${p.doctor==='safaa'?'selected':''}>الطبيبة</option></select></div>
+ <div><label>العملة</label><select id="f_cur"><option value="SYP" ${p.currency==='SYP'?'selected':''}>ليرة سورية</option><option value="USD" ${p.currency==='USD'?'selected':''}>دولار أميركي</option></select></div></div>
+ <label>الحالة المرضية / تفاصيل الحالة</label><textarea id="f_cond" rows="2" placeholder="مثال: حشوة ضرس، تقويم، زراعة…">${esc(p.condition||'')}</textarea>
+ <div class="row"><div><label>تاريخ الموعد</label><input id="f_date" type="date" value="${esc(p.apptDate||'')}"></div>
+ <div><label>وقت الموعد</label><input id="f_time" type="time" value="${esc(p.apptTime||'10:00')}"></div></div>
+ <div class="row"><div><label>الحساب الكامل</label><input id="f_total" type="number" min="0" value="${p.total||''}" placeholder="0"></div>
+ ${id?'':`<div><label>المدفوع الآن (اختياري)</label><input id="f_paid0" type="number" min="0" placeholder="0"></div>`}</div>
+ <button class="btn" onclick="savePatient('${id||''}',false)">💾 حفظ</button>
+ <button class="ghost" style="width:100%;margin-top:10px" onclick="closeSheet()">إلغاء</button>`)}
+function mins(t){const[a,b]=(t||'0:0').split(':').map(Number);return a*60+b}
+function findConflict(date,time,dur,excludeId){if(!date||!time)return null;const s=mins(time),e=s+Number(dur||30);
+ return DB.patients.find(p=>p.id!==excludeId&&p.apptDate===date&&p.apptTime&&s<mins(p.apptTime)+Number(p.duration||30)&&mins(p.apptTime)<e)}
+function savePatient(id,force){const name=$('#f_name').value.trim();if(!name)return toast('أدخل اسم المريض');
+ const data={name,phone:$('#f_phone').value.trim(),doctor:$('#f_doc').value,currency:$('#f_cur').value,condition:$('#f_cond').value.trim(),
+ apptDate:$('#f_date').value,apptTime:$('#f_time').value,duration:id?Number((DB.patients.find(p=>p.id===id)||{}).duration||30):30,total:Number($('#f_total').value||0)};
+ const conf=findConflict(data.apptDate,data.apptTime,data.duration,id||null);
+ if(conf&&!force){openSheet(`<h2>⚠️ تنبيه: تضارب موعد!</h2><p style="line-height:1.9">هذا الموعد يتعارض مع موعد <b>${esc(conf.name)}</b> عند <b>${docName(conf.doctor)}</b> يوم <b>${esc(fmtDateAr(conf.apptDate))}</b>، الساعة <b>${esc(fmtTime12(conf.apptTime))}</b>.<br>العيادة فيها <b>كرسي واحد فقط</b>، فلا يمكن استقبال مريضين في الوقت نفسه حتى لو اختلف الطبيب.</p>
+ <button class="btn" onclick="patientForm('${id||''}')">↩️ الرجوع وتغيير الموعد</button>
+ <button class="danger" style="width:100%;margin-top:10px" onclick="savePatientForce('${id||''}')">حفظ رغم التضارب</button>`);window._pending=data;return}
+ applyPatient(id,data)}
+function savePatientForce(id){applyPatient(id,window._pending)}
+function applyPatient(id,data){if(id){Object.assign(DB.patients.find(p=>p.id===id),data);toast('تم حفظ التعديلات ✅')}
+ else{const p={id:uid(),...data,visits:[],payments:[]};const p0=Number((document.querySelector('#f_paid0')||{}).value||0);
+  if(p0>0)p.payments.push({id:uid(),date:todayStr(),amount:p0,note:'دفعة أولى'});DB.patients.push(p);toast('تمت إضافة المريض ✅')}
+ save();closeSheet();if(id&&view==='detail')render();else go('patients')}
+function vDetail(){const p=DB.patients.find(x=>x.id===detailId);if(!p){view='patients';return vPatients()}
+ const pays=[...(p.payments||[])].sort((a,b)=>a.date.localeCompare(b.date));
+ const visits=[...(p.visits||[])].sort((a,b)=>b.date.localeCompare(a.date));
+ return `<button class="btn2" onclick="go('patients')">→ رجوع للمرضى</button>
+ <div class="card"><h2>${esc(p.name)} <span class="badge ${p.doctor==='safaa'?'pinkb':''}">${docName(p.doctor)}</span></h2>
+ <p class="muted">📱 ${esc(p.phone||'—')} · العملة: ${CUR[p.currency]}</p>
+ <p><b>الحالة المرضية:</b> ${esc(p.condition||'—')}</p>
+ <p><b>الموعد:</b> ${esc(fmtAppt(p))}</p>
+ <div class="grid"><div class="stat"><b>${fmt(p.total,p.currency)}</b><span>الحساب الكامل</span></div>
+ <div class="stat"><b class="paid">${fmt(paid(p),p.currency)}</b><span>المدفوع</span></div>
+ <div class="stat"><b class="remain">${fmt(remain(p),p.currency)}</b><span>الباقي</span></div>
+ <div class="stat"><b>${p.total?Math.min(100,Math.round(paid(p)/p.total*100)):0}%</b><span>نسبة السداد</span></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn2" onclick="patientForm('${p.id}')">✏️ تعديل</button>
+ <button class="danger" onclick="delPatient('${p.id}')">🗑️ حذف المريض</button></div></div>
+ <h3 class="sec">📋 التفاصيل — سجل الزيارات وتقدم العلاج</h3>
+ <button class="btn" onclick="visitForm('${p.id}')">➕ إضافة زيارة / تقدم علاج</button>
+ ${visits.length?visits.map(v=>`<div class="card"><b>📅 ${esc(fmtDateAr(v.date))}</b><p><b>ماذا حصل / تقدم العلاج:</b> ${esc(v.progress||'—')}</p><p class="muted"><b>ملاحظات:</b> ${esc(v.notes||'—')}</p>
+ <button class="danger" onclick="delVisit('${p.id}','${v.id}')">حذف هذه الزيارة</button></div>`).join(''):'<div class="card muted center">لا زيارات مسجلة بعد. أضف أول زيارة لتوثيق تقدم العلاج.</div>'}
+ <h3 class="sec">💵 الدفعات</h3>
+ <button class="btn" onclick="payForm('${p.id}')">➕ إضافة دفعة</button>
+ <div class="card">${pays.length?`<table><tr><th>#</th><th>التاريخ</th><th>المبلغ</th><th>ملاحظة</th><th></th></tr>
+ ${pays.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(fmtDateAr(x.date))}</td><td class="paid">${fmt(x.amount,p.currency)}</td><td>${esc(x.note||'')}</td>
+ <td><button class="danger" style="padding:5px 9px" onclick="delPay('${p.id}','${x.id}')">حذف</button></td></tr>`).join('')}</table>
+ <p>المجموع المدفوع: <span class="paid">${fmt(paid(p),p.currency)}</span> · الباقي: <span class="remain">${fmt(remain(p),p.currency)}</span></p>`
+ :'<p class="muted center">لا دفعات بعد.</p>'}</div>`}
+function delPatient(id){if(!confirm('حذف هذا المريض وكل بياناته نهائياً؟'))return;DB.patients=DB.patients.filter(p=>p.id!==id);save();go('patients');toast('تم الحذف')}
+function visitForm(pid){openSheet(`<h2>📋 زيارة جديدة</h2><label>تاريخ الزيارة</label><input id="v_date" type="date" value="${todayStr()}">
+ <label>ماذا حصل / تقدم العلاج مع الطبيب</label><textarea id="v_prog" rows="3" placeholder="مثال: تم تنظيف الضرس ووضع حشوة مؤقتة…"></textarea>
+ <label>ملاحظات</label><textarea id="v_notes" rows="2"></textarea>
+ <button class="btn" onclick="saveVisit('${pid}')">💾 حفظ الزيارة</button><button class="ghost" style="width:100%;margin-top:10px" onclick="closeSheet()">إلغاء</button>`)}
+function saveVisit(pid){const p=DB.patients.find(x=>x.id===pid);p.visits=p.visits||[];
+ p.visits.push({id:uid(),date:$('#v_date').value||todayStr(),progress:$('#v_prog').value.trim(),notes:$('#v_notes').value.trim()});
+ save();closeSheet();render();toast('تم تسجيل الزيارة ✅')}
+function delVisit(pid,vid){const p=DB.patients.find(x=>x.id===pid);p.visits=p.visits.filter(v=>v.id!==vid);save();render()}
+function payForm(pid){const p=DB.patients.find(x=>x.id===pid);openSheet(`<h2>💵 دفعة جديدة — ${esc(p.name)}</h2>
+ <p class="muted">الباقي الحالي: <span class="remain">${fmt(remain(p),p.currency)}</span></p>
+ <label>مبلغ الدفعة (${CUR[p.currency]})</label><input id="pay_amt" type="number" min="0" placeholder="0">
+ <label>تاريخ الدفعة</label><input id="pay_date" type="date" value="${todayStr()}">
+ <label>ملاحظة</label><input id="pay_note" placeholder="اختياري">
+ <button class="btn" onclick="savePay('${pid}')">💾 حفظ الدفعة</button><button class="ghost" style="width:100%;margin-top:10px" onclick="closeSheet()">إلغاء</button>`)}
+function savePay(pid){const amt=Number($('#pay_amt').value||0);if(amt<=0)return toast('أدخل مبلغاً صحيحاً');
+ const p=DB.patients.find(x=>x.id===pid);p.payments=p.payments||[];
+ p.payments.push({id:uid(),date:$('#pay_date').value||todayStr(),amount:amt,note:$('#pay_note').value.trim()});
+ save();closeSheet();render();applause();toast('🎉 تم تسجيل الدفعة، الباقي الآن '+fmt(remain(p),p.currency))}
+function delPay(pid,payId){if(!confirm('حذف هذه الدفعة؟'))return;const p=DB.patients.find(x=>x.id===pid);p.payments=p.payments.filter(x=>x.id!==payId);save();render()}
+</script>
+<script>
+function vAccounts(){let h='<h2>💰 الحسابات</h2><p class="muted">تُعرض كل عملة على حدة، ولا تُجمع الليرة مع الدولار.</p>';
+ ['SYP','USD'].forEach(c=>{const ps=DB.patients.filter(p=>p.currency===c);
+ const tot=ps.reduce((a,p)=>a+Number(p.total||0),0),pd=ps.reduce((a,p)=>a+paid(p),0),rm=ps.reduce((a,p)=>a+Math.max(remain(p),0),0);
+ h+=`<div class="card"><h3 class="sec" style="margin-top:0">${CUR[c]}</h3><div class="grid">
+ <div class="stat"><b>${fmt(tot,c)}</b><span>إجمالي الحسابات</span></div><div class="stat"><b class="paid">${fmt(pd,c)}</b><span>المحصّل</span></div>
+ <div class="stat"><b class="remain">${fmt(rm,c)}</b><span>الباقي عند المرضى</span></div><div class="stat"><b>${ps.length}</b><span>عدد المرضى</span></div></div></div>`});
+ const debtors=DB.patients.filter(p=>remain(p)>0).sort((a,b)=>remain(b)-remain(a));
+ h+='<h3 class="sec">🧾 المرضى الذين عليهم باقي</h3>'+(debtors.length?debtors.map(patientCard).join(''):'<div class="card muted center">لا ديون متبقية — كل الحسابات مسددة 🎉</div>');
+ return h}
+function privKey(){return privMonth+'_'+privCur}
+function monthIncome(month,cur){let s=0;DB.patients.filter(p=>p.currency===cur).forEach(p=>(p.payments||[]).forEach(x=>{if((x.date||'').slice(0,7)===month)s+=Number(x.amount||0)}));return s}
+function vPriv(){const d=DB.priv[privKey()]||{};const exp=Number(d.basic||0)+Number(d.bills||0)+Number(d.lab||0)+Number(d.charity||0);
+ const inc=monthIncome(privMonth,privCur),net=inc-exp;
+ const fld=(k,label)=>`<label>${label} (${CURS[privCur]})</label><input type="number" min="0" value="${d[k]||''}" placeholder="0" readonly onclick="showLocked()">`;
+ return `<h2>🔐 حسابات خاصة</h2>
+ <div class="row"><div><label>الشهر</label><input type="month" value="${privMonth}" onchange="privMonth=this.value;render()"></div>
+ <div><label>العملة</label><select onchange="privCur=this.value;render()"><option value="SYP" ${privCur==='SYP'?'selected':''}>ليرة سورية</option><option value="USD" ${privCur==='USD'?'selected':''}>دولار أميركي</option></select></div></div>
+ <div class="card">${fld('capital','رأس المال')}${fld('basic','مصاريف أساسية')}${fld('bills','فواتير شهرية')}${fld('lab','مستحقات المخابر')}${fld('charity','صدقة شهرية')}</div>
+ <div class="card"><table>
+ <tr><td>رأس المال</td><td>${fmt(d.capital||0,privCur)}</td></tr>
+ <tr><td>مجموع المصاريف (أساسية + فواتير + مخابر + صدقة)</td><td class="remain">${fmt(exp,privCur)}</td></tr>
+ <tr><td>دخل الشهر الكامل (دفعات المرضى في ${esc(fmtMonthAr(privMonth))})</td><td class="paid">${fmt(inc,privCur)}</td></tr></table>
+ <p class="center muted" style="margin-top:16px">${net>=0?'✅ المتبقي — ربح الشهر':'⚠️ خسارة / كسر هذا الشهر'}</p>
+ <div class="bigResult ${net>=0?'green':'red'}">${fmt(Math.abs(net),privCur)} ${net>=0?'ربح':'خسارة'}</div>
+ <p class="muted center">الحساب: دخل الشهر − مجموع المصاريف. رأس المال يُعرض للمتابعة ولا يُخصم من الربح.</p></div>`}
+function setPriv(k,v){DB.priv[privKey()]=DB.priv[privKey()]||{};DB.priv[privKey()][k]=Number(v||0);save();render()}
+function vMore(){return `<h2>⚙️ المزيد والإعدادات</h2>
+ <div class="card"><h3 class="sec" style="margin-top:0">🔊 الأصوات</h3>
+ <p class="muted">صوت افتتاح «بسم الله، اللهم بارك لي في عملي ورزقي»، صوت ضغط الأيقونات، و«الحمد لله، اللهم زد وبارك» عند إضافة دفعة.</p>
+ <button class="btn2" style="width:100%" onclick="DB.settings.sound=!DB.settings.sound;save();render();if(DB.settings.sound)jinglePlayed=false,jingle()">${DB.settings.sound?'🔊 الأصوات مفعّلة — اضغط للكتم':'🔇 الأصوات مكتومة — اضغط للتفعيل'}</button></div>
+ <div class="card"><h3 class="sec" style="margin-top:0">☁️ الحساب والمزامنة السحابية</h3>
+ <p class="muted" style="line-height:1.8">الحساب الحالي: ${esc(DB.user?DB.user.email:'—')}<br>
+ <span class="syncPill" style="background:var(--soft);color:var(--accent)">${syncLabel()}</span><br>
+ ${CLOUD_ON?'بياناتك محفوظة في السحابة تحت حسابك فقط، ومعزولة تماماً عن أي طبيب آخر. سجّل الدخول بنفس البريد من أي هاتف جديد لتجد كل شيء كما هو. يمكنك أيضاً تصدير نسخة احتياطية إضافية متى شئت.':'المزامنة السحابية غير مفعّلة في هذه النسخة بعد — بياناتك على هذا الجهاز. لنقلها إلى هاتف آخر صدّر النسخة الاحتياطية هنا ثم استوردها في التطبيق على الهاتف الجديد.'}</p>
+ ${CLOUD_ON?'<button class="btn" onclick="syncNow()">🔄 مزامنة الآن</button>':''}
+ <button class="${CLOUD_ON?'btn2':'btn'}" style="width:100%;margin-top:10px" onclick="exportBackup()">⬇️ تصدير نسخة احتياطية (ملف)</button>
+ <button class="btn2" style="width:100%;margin-top:10px" onclick="document.querySelector('#importFile').click()">⬆️ استيراد نسخة احتياطية</button></div>
+ <div class="card center"><div style="font-size:44px">🦷</div><h3>عيادتي</h3>
+ <p class="muted">إصدار 1.5 — تنظيم مواعيد وحسابات عيادة طب الأسنان، مع مزامنة سحابية</p>
+ <div class="sig">تصميم المهندس عبدالله بن حسام الحزواني رضي الله عنه</div></div>
+ <button class="danger" style="width:100%" onclick="logout()">تسجيل الخروج</button>`}
+function logout(){cloudLogoutCleanup();authDraft.pass='';session=false;sessionStorage.removeItem('clinic_session');view='home';render()}
+function exportBackup(){const data=JSON.stringify({app:'my-clinic',version:1,exportedAt:new Date().toISOString(),db:DB},null,2);
+ const name='clinic-backup-'+todayStr()+'.json';
+ if(window.AndroidBridge&&AndroidBridge.saveBackup){AndroidBridge.saveBackup(data,name);toast('تم حفظ النسخة الاحتياطية في مجلد التنزيلات باسم '+name,5000);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;a.click();toast('تم تصدير النسخة الاحتياطية ✅')}
+document.querySelector('#importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);const db=j.db||j;
+ if(!db||!Array.isArray(db.patients))throw 0;
+ if(!confirm('استيراد النسخة سيستبدل البيانات الحالية على هذا الجهاز. متابعة؟'))return;
+ const keepUser=(CLOUD_ON&&cloudAuth)?{email:cloudAuth.email,uid:cloudAuth.uid,cloud:true}:null;DB=db;if(keepUser)DB.user=keepUser;save();applyTheme();render();toast('تم استيراد بياناتك بنجاح 🎉')}catch(x){toast('هذا الملف ليس نسخة احتياطية صالحة من التطبيق')}};
+ r.readAsText(f);e.target.value=''});
+let splashHidden=false;
+function hideSplash(){if(splashHidden)return;splashHidden=true;const sp=document.querySelector('#splash');if(sp){sp.classList.add('hide');setTimeout(()=>sp.remove(),600)}}
+
+function showLocked(){openSheet(`<div class="lockIcon">🔒</div><h2 class="lockTitle">هذه نسخة معاينة فقط</h2>
+<p class="lockText">فيك تتصفح المرضى والمواعيد والزيارات والدفعات والحسابات ببيانات تجريبية، بس الإضافة والتعديل والحذف مقفولة.<br>
+إذا عجبك البرنامج، منعمل لك <b>تطبيق خاص باسمك وألوان عيادتك</b>، مع حسابك وبياناتك المحفوظة.</p>
+<a class="contactBtn whatsappBtn" target="_blank" rel="noopener" href="https://wa.me/963994478266?text=${encodeURIComponent('مرحباً مهندس عبدالله، شفت نسخة معاينة برنامج عيادة الأسنان وحابب أعرف تفاصيل عمل تطبيق خاص لعيادتي')}">💬 تواصل واتساب</a>
+<a class="contactBtn facebookBtn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1YmTYqwNNW/">📘 تواصل فيسبوك</a>
+<button class="ghost" style="width:100%;margin-top:12px" onclick="closeSheet()">متابعة المعاينة</button>`)}
+patientForm=showLocked;delPatient=showLocked;visitForm=showLocked;saveVisit=showLocked;delVisit=showLocked;
+payForm=showLocked;savePay=showLocked;delPay=showLocked;setPriv=showLocked;logout=showLocked;
+exportBackup=showLocked;
+vMore=function(){return `<h2>💬 اطلب تطبيقك الخاص</h2>
+<div class="card center"><div style="font-size:54px">🦷</div><h3>برنامج عيادتك باسمك وألوانك</h3>
+<p class="muted" style="line-height:1.9;font-size:15px">هذه الصفحة للمعاينة فقط وببيانات تجريبية.<br>
+النسخة الخاصة بتكون باسم الطبيب أو العيادة، مع حساب خاص، ومرضى ومواعيد ودفعات وحسابات محفوظة سحابياً، وإمكانية تعديل الميزات حسب طريقة شغلك.</p>
+<a class="contactBtn whatsappBtn" target="_blank" rel="noopener" href="https://wa.me/963994478266?text=${encodeURIComponent('مرحباً مهندس عبدالله، شفت نسخة معاينة برنامج عيادة الأسنان وحابب أعرف تفاصيل عمل تطبيق خاص لعيادتي')}">💬 تواصل واتساب</a>
+<a class="contactBtn facebookBtn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1YmTYqwNNW/">📘 تواصل فيسبوك</a></div>
+<div class="card center"><div class="sig">تصميم المهندس عبدالله بن حسام الحزواني رضي الله عنه</div></div>`};
+const q=new URLSearchParams(location.search);view=q.get('view')||'home';detailId=q.get('id')||'demo1';render();hideSplash();
+
+</script></body></html>
