@@ -81,7 +81,7 @@ nav{padding:5px 2px calc(5px + env(safe-area-inset-bottom))}nav button{font-size
 <div id="splash" onclick="hideSplash()"><div class="slogo">🦷</div><h1>عيادتي</h1>
 <div class="salawat">اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ</div>
 <p class="ssub">بسم الله نبدأ يومنا ببركة وعملٍ متقن</p><div class="skip">اضغط للمتابعة</div>
-<div class="ssig">تصميم المهندس عبدالله بن حسام الحزواني رضي الله عنه</div></div>
+<div class="ssig">تصميم المهندس عبدالله حسام الحزواني</div></div>
 <div id="app"></div><div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <input type="file" id="importFile" accept="application/json,.json" style="display:none">
@@ -128,7 +128,7 @@ function docName(d){return d==='safaa'?'الطبيبة':'الطبيب'}
 function render(){applyTheme();if(!session)return renderLogin();let body='';
  if(view==='home')body=vHome();else if(view==='appts')body=vAppts();else if(view==='patients')body=vPatients();
  else if(view==='detail')body=vDetail();else if(view==='accounts')body=vAccounts();else if(view==='priv')body=vPriv();else if(view==='more')body=vMore();
- $('#app').innerHTML=`<header><h1>🦷 عيادتي</h1><p>مرضى ومواعيد وحسابات عيادة الأسنان</p><p class="designer">تصميم المهندس عبدالله بن حسام الحزواني رضي الله عنه</p><span class="syncPill">👁️ نسخة معاينة — بيانات تجريبية</span> <button class="previewCta" onclick="showLocked()">اطلب تطبيقك الخاص</button><div class="previewNote">تصفّح الشاشات بحرية. الإضافة والتعديل والحذف مقفولة في نسخة المعاينة.<div style="margin-top:5px">👁️ عدد اللي فتحوا المعاينة: <b id="visitCount">${window.visitCountValue??'…'}</b> زائر</div></div></header>
+ $('#app').innerHTML=`<header><h1>🦷 عيادتي</h1><p>مرضى ومواعيد وحسابات عيادة الأسنان</p><p class="designer">تصميم المهندس عبدالله حسام الحزواني</p><span class="syncPill">👁️ نسخة معاينة — بيانات تجريبية</span> <button class="previewCta" onclick="showLocked()">اطلب تطبيقك الخاص</button><div class="previewNote">تصفّح الشاشات بحرية. الإضافة والتعديل والحذف مقفولة في نسخة المعاينة.<div style="margin-top:5px">👁️ عدد اللي فتحوا المعاينة: <b id="visitCount">${window.visitCountValue??'…'}</b> زائر</div></div></header>
  <main>${body}</main>
  <nav>${[['home','🏠','الرئيسية'],['appts','📅','المواعيد'],['patients','👥','المرضى'],['accounts','💰','الحسابات'],['priv','🔐','حسابات خاصة'],['more','💬','اطلب تطبيقك']].map(n=>`<button class="${view===n[0]||(view==='detail'&&n[0]==='patients')?'on':''}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}</button>`).join('')}</nav>`;
 }
@@ -151,7 +151,7 @@ function renderLogin(){applyTheme();const cloud=CLOUD_ON;const registering=cloud
  ${cloud?'<button class="ghost" style="width:100%;margin-top:10px" onclick="cloudResetPassword()">نسيت كلمة المرور؟</button>':''}
  <div class="row" style="margin-top:12px"><button class="ghost" onclick="cloudMsg('Google')">🔵 الدخول بحساب Google</button><button class="ghost" onclick="cloudMsg('Facebook')">📘 الدخول بحساب Facebook</button></div>
  <p class="muted center" style="line-height:1.7">${cloud?'☁️ حسابك سحابي: سجّل ببريدك من أي هاتف لتجد مرضاك ومواعيدك وحساباتك كما هي، وبياناتك معزولة تماماً عن أي طبيب آخر.':'بياناتك محفوظة على هذا الجهاز حالياً. لنقلها إلى هاتف آخر استخدم «النسخة الاحتياطية» من داخل التطبيق (تصدير ثم استيراد).'}</p></div>
- <div class="sig">تصميم المهندس عبدالله بن حسام الحزواني رضي الله عنه</div></div>`}
+ <div class="sig">تصميم المهندس عبدالله حسام الحزواني</div></div>`}
 function cloudMsg(p){showLocked()}
 function doLogin(){if(CLOUD_ON)return cloudLogin(authMode);jingle();const e=$('#email').value.trim().toLowerCase(),p=$('#pass').value;
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return toast('أدخل بريداً إلكترونياً صحيحاً');
@@ -310,7 +310,7 @@ function vMore(){return `<h2>⚙️ المزيد والإعدادات</h2>
  <button class="btn2" style="width:100%;margin-top:10px" onclick="document.querySelector('#importFile').click()">⬆️ استيراد نسخة احتياطية</button></div>
  <div class="card center"><div style="font-size:44px">🦷</div><h3>عيادتي</h3>
  <p class="muted">إصدار 1.5 — تنظيم مواعيد وحسابات عيادة طب الأسنان، مع مزامنة سحابية</p>
- <div class="sig">تصميم المهندس عبدالله بن حسام الحزواني رضي الله عنه</div></div>
+ <div class="sig">تصميم المهندس عبدالله حسام الحزواني</div></div>
  <button class="danger" style="width:100%" onclick="logout()">تسجيل الخروج</button>`}
 function logout(){cloudLogoutCleanup();authDraft.pass='';session=false;sessionStorage.removeItem('clinic_session');view='home';render()}
 function exportBackup(){const data=JSON.stringify({app:'my-clinic',version:1,exportedAt:new Date().toISOString(),db:DB},null,2);
@@ -341,7 +341,7 @@ vMore=function(){return `<h2>💬 اطلب تطبيقك الخاص</h2>
 النسخة الخاصة بتكون باسم الطبيب أو العيادة، مع حساب خاص، ومرضى ومواعيد ودفعات وحسابات محفوظة سحابياً، وإمكانية تعديل الميزات حسب طريقة شغلك.</p>
 <a class="contactBtn whatsappBtn" target="_blank" rel="noopener" href="https://wa.me/963994478266?text=${encodeURIComponent('مرحباً مهندس عبدالله، شفت نسخة معاينة برنامج عيادة الأسنان وحابب أعرف تفاصيل عمل تطبيق خاص لعيادتي')}">💬 تواصل واتساب</a>
 <a class="contactBtn facebookBtn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1YmTYqwNNW/">📘 تواصل فيسبوك</a></div>
-<div class="card center"><div class="sig">تصميم المهندس عبدالله بن حسام الحزواني رضي الله عنه</div></div>`};
+<div class="card center"><div class="sig">تصميم المهندس عبدالله حسام الحزواني</div></div>`};
 
 window.visitCountValue=null;
 async function updateVisitCounter(){
